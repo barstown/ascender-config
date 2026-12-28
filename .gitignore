@@ -32,3 +32,6 @@ exports/
 # Local overrides
 mise.local.toml
 .mise/config.local.toml
+# Secrets
+*.decrypted~*.yaml
+*.decrypted~*.yml

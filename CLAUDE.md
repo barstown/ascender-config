@@ -61,14 +61,18 @@ single-use token pattern were carried over here.
   `community.sops.load_vars` loads it; `configure.yml`'s `include_vars` must
   keep `ignore_files: [secrets.sops.yml]`, or it loads the encrypted values as
   plain strings. The `vault_*` variable prefix is kept as a "secret" marker.
-- **Tokens:** `playbooks/tasks/` logs in with `vault_controller_username` and
-  `vault_controller_password` (or `CONTROLLER_USERNAME`/`CONTROLLER_PASSWORD`),
-  creates a single-use write token, and always deletes it. `CONTROLLER_OAUTH_TOKEN`
-  skips the login. The token tasks set `check_mode: false` so `--check` runs
-  still authenticate.
+- **Tokens:** `playbooks/tasks/` logs in, creates a single-use write token,
+  and always deletes it. The login comes from `CONTROLLER_USERNAME` (default
+  `admin`) and `CONTROLLER_PASSWORD`, else a `pause` prompt (`raw = true` on
+  the mise tasks passes the terminal through). The admin password is owned by
+  k8s-ceres, so Kyle keeps it out of `secrets.sops.yml`;
+  `vault_controller_username`/`vault_controller_password` there would take
+  precedence. `CONTROLLER_OAUTH_TOKEN` skips the login. The token and prompt
+  tasks set `check_mode: false` so `--check` runs still authenticate.
 - **Versions:** `ctrliq.ascender` is versioned with Ascender (25.7.3 for 25.7.3).
   Keep `collections/requirements.yml` on the version the operator deploys.
-  Renovate requires Dependency Dashboard approval for it.
+  Renovate opens its PR normally; Kyle leaves it open until the operator
+  upgrade, then moves both together.
 - **Removing objects (`object_diff`) is deliberately not set up.** If added,
   scope it to organizations this repo owns.
 
