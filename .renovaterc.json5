@@ -3,18 +3,56 @@
   extends: [
     "config:best-practices",
     "docker:enableMajor",
+    ":automergeBranch",
     ":dependencyDashboard",
     ":disableRateLimiting",
-    ":semanticCommits"
+    ":semanticCommits",
+    "github>home-operations/renovate-presets#12.0.0",
   ],
-  minimumReleaseAge: "3 days",
-  minimumReleaseAgeBehaviour: "timestamp-optional",
+  configMigration: false,
+  dependencyDashboard: {
+    enabled: true,
+  },
+  ignorePaths: ["**/*.sops.*"],
   packageRules: [
     {
-      description: "ctrliq.ascender is versioned with Ascender; bump it with the operator chart, not on its own",
+      description: "Auto-merge GitHub Actions",
+      matchManagers: ["github-actions"],
+      automerge: true,
+      automergeType: "branch",
+      matchUpdateTypes: ["minor", "patch", "digest"],
+      minimumReleaseAge: "3 days",
+      ignoreTests: true,
+    },
+    {
+      matchUpdateTypes: ["major"],
+      labels: ["type/major"],
+    },
+    {
+      matchUpdateTypes: ["minor"],
+      labels: ["type/minor"],
+    },
+    {
+      matchUpdateTypes: ["patch"],
+      labels: ["type/patch"],
+    },
+    {
+      matchUpdateTypes: ["digest"],
+      labels: ["type/digest"],
+    },
+    {
+      matchManagers: ["github-actions"],
+      addLabels: ["renovate/github-action"],
+    },
+    {
+      matchDatasources: ["github-releases"],
+      addLabels: ["renovate/github-release"],
+    },
+    {
       matchDatasources: ["galaxy-collection"],
-      matchPackageNames: ["ctrliq.ascender"],
-      dependencyDashboardApproval: true
-    }
-  ]
+      addLabels: ["renovate/galaxy-collection"],
+      semanticCommitScope: "galaxy",
+      commitMessageTopic: "collection {{depName}}",
+    },
+  ],
 }

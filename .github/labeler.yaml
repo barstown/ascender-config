@@ -1,0 +1,39 @@
+---
+area/ansible:
+  - changed-files:
+      - any-glob-to-any-file:
+          - .ansible-lint
+          - .ansible-lint-ignore
+          - ansible.cfg
+          - collections/**/*
+          - inventory/**/*
+          - playbooks/**/*
+area/config:
+  - changed-files:
+      - any-glob-to-any-file:
+          - config/**/*
+          - .sops.yaml
+area/docs:
+  - changed-files:
+      - any-glob-to-any-file:
+          - README.md
+          - CLAUDE.md
+area/github:
+  - changed-files:
+      - any-glob-to-any-file:
+          - .github/**/*
+area/mise:
+  - changed-files:
+      - any-glob-to-any-file:
+          - .mise/**/*
+          - "**/mise.toml"
+area/python:
+  - changed-files:
+      - any-glob-to-any-file:
+          - pyproject.toml
+          - uv.lock
+area/renovate:
+  - changed-files:
+      - any-glob-to-any-file:
+          - .renovate/**/*
+          - .renovaterc.json5
