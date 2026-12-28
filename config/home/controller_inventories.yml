@@ -1,0 +1,6 @@
+---
+# https://github.com/ctrliq/ascender-collection/tree/25.7.3/roles/inventories
+# Sources go in controller_inventory_sources, hosts in controller_hosts.
+# controller_inventories:
+#   - name: Lab
+#     organization: Home

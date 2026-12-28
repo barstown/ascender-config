@@ -1,0 +1,20 @@
+{
+  $schema: "https://docs.renovatebot.com/renovate-schema.json",
+  extends: [
+    "config:best-practices",
+    "docker:enableMajor",
+    ":dependencyDashboard",
+    ":disableRateLimiting",
+    ":semanticCommits"
+  ],
+  minimumReleaseAge: "3 days",
+  minimumReleaseAgeBehaviour: "timestamp-optional",
+  packageRules: [
+    {
+      description: "ctrliq.ascender is versioned with Ascender; bump it with the operator chart, not on its own",
+      matchDatasources: ["galaxy-collection"],
+      matchPackageNames: ["ctrliq.ascender"],
+      dependencyDashboardApproval: true
+    }
+  ]
+}

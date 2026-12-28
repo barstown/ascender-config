@@ -1,0 +1,9 @@
+---
+# https://github.com/ctrliq/ascender-collection/tree/25.7.3/roles/projects
+# controller_projects:
+#   - name: Lab playbooks
+#     organization: Home
+#     scm_type: git
+#     scm_url: https://github.com/example/lab-playbooks.git
+#     scm_branch: main
+#     scm_update_on_launch: true

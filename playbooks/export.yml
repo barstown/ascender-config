@@ -1,0 +1,32 @@
+---
+# Exports a running instance's configuration to exports/<ascender_environment>/,
+# one file per object type, as a starting point for config/. Secrets come out
+# as $encrypted$; put them in secrets.sops.yml before copying a file into config/.
+- name: Export Ascender configuration
+  hosts: ascender
+  gather_facts: false
+  tasks:
+    - name: Load secrets
+      community.sops.load_vars:
+        file: "{{ export_secrets }}"
+      vars:
+        export_secrets: "{{ playbook_dir }}/../config/{{ ascender_environment }}/secrets.sops.yml"
+      when: export_secrets is file
+
+    - name: Run with a token
+      block:
+        - name: Set credentials
+          ansible.builtin.include_tasks: tasks/credentials.yml
+
+        - name: Get a token
+          ansible.builtin.include_tasks: tasks/token_create.yml
+
+        - name: Write the configuration files
+          ansible.builtin.include_role:
+            name: ctrliq.ascender.filetree_create
+          vars:
+            output_path: "{{ playbook_dir }}/../exports/{{ ascender_environment }}"
+            flatten_output: true
+      always:
+        - name: Remove the token
+          ansible.builtin.include_tasks: tasks/token_delete.yml

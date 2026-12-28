@@ -1,0 +1,22 @@
+---
+# Exchanges a username and password for a single-use write token, used by the
+# rest of the play as controller_oauthtoken. token_delete.yml removes it.
+# Skipped when controller_oauthtoken is already set, e.g. from a CI secret.
+- name: token_create | Create a single-use token
+  ctrliq.ascender.token:
+    description: "Single-use token for an ascender-config run"
+    scope: write
+    state: present
+    controller_host: "{{ controller_hostname }}"
+    controller_username: "{{ controller_username }}"
+    controller_password: "{{ controller_password }}"
+    validate_certs: "{{ controller_validate_certs }}"
+  no_log: true
+  check_mode: false
+  when: controller_oauthtoken is not defined
+
+- name: token_create | Use the single-use token for this run
+  ansible.builtin.set_fact:
+    controller_oauthtoken: "{{ controller_token.token }}"
+  no_log: true
+  when: controller_token is defined

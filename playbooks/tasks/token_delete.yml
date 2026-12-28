@@ -1,0 +1,11 @@
+---
+- name: token_delete | Delete the single-use token
+  ctrliq.ascender.token:
+    existing_token: "{{ controller_token }}"
+    state: absent
+    controller_host: "{{ controller_hostname }}"
+    controller_oauthtoken: "{{ controller_token.token }}"
+    validate_certs: "{{ controller_validate_certs }}"
+  no_log: true
+  check_mode: false
+  when: controller_token is defined

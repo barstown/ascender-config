@@ -1,0 +1,34 @@
+# ---> Ansible
+*.retry
+# Ansible cache files
+.ansible/
+# Ansible facts cache
+.ansible_facts
+# Ansible Vault password file
+.vault_pass
+# Ansible log files
+ansible.log
+ansible.log.*
+ansible-navigator.log
+ansible-navigator.log.*
+*-artifact-*
+# Python virtual environment
+.venv/
+venv/
+# Vault password files
+.vault-pass*
+# Editor/IDE specific files
+*.swp
+*.swo
+*.pyc
+*.pyo
+*.idea/
+# Generated files
+docs/_build/
+# Ansible Collections
+collections/ansible_collections
+# filetree_create output; review before copying into config/
+exports/
+# Local overrides
+mise.local.toml
+.mise/config.local.toml

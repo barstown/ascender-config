@@ -1,0 +1,6 @@
+---
+# https://github.com/ctrliq/ascender-collection/tree/25.7.3/roles/schedules
+# controller_schedules:
+#   - name: Weekly patching
+#     unified_job_template: Patch lab hosts
+#     rrule: "DTSTART;TZID=America/New_York:20270103T030000 RRULE:FREQ=WEEKLY;BYDAY=SU"

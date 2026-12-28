@@ -1,0 +1,4 @@
+{
+  "files.trimFinalNewlines": true,
+  "ansible.python.interpreterPath": "${workspaceFolder}/.venv/bin/python"
+}

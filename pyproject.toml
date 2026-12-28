@@ -1,0 +1,9 @@
+[project]
+name = "ascender-config"
+version = "0.1.0"
+requires-python = ">=3.14"
+dependencies = [
+    "ansible-core==2.22.1",
+    "ansible-lint==26.11.1",
+    "ansible-navigator==26.11.1",
+]

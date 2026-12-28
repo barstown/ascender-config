@@ -1,0 +1,52 @@
+# https://mise.jdx.dev/configuration.html
+[env]
+SOPS_AGE_KEY_FILE = "{{env.HOME}}/.config/sops/age/keys.txt"
+
+[tools]
+"aqua:FiloSottile/age" = "1.4.0"
+"aqua:getsops/sops" = "3.13.3"
+python = "3.15.3"
+uv = "0.14.0"
+
+[settings]
+lockfile = true
+python.uv_venv_auto = "create|source"
+
+# --force reinstalls everything at the pinned versions. Without it,
+# ansible-galaxy keeps an installed collection whose pin has changed.
+[tasks.deps]
+description = "Install the pinned Galaxy collections the playbooks use"
+run = "ansible-galaxy collection install -r collections/requirements.yml -p collections --force"
+
+[tasks.lint]
+description = "Run every linter"
+depends = ["lint:*"]
+
+[tasks."lint:ansible"]
+description = "Lint playbooks and config (run `mise run deps` first)"
+run = "ansible-lint"
+
+[tasks.check]
+description = "Show what configure would change, without changing it"
+usage = 'arg "[env]" help="Environment, e.g. home" default="home"'
+run = "ansible-playbook -i inventory/{{usage.env}}.yml playbooks/configure.yml --check --diff"
+
+[tasks.configure]
+description = "Apply config/all and config/<env> to Ascender"
+usage = 'arg "[env]" help="Environment, e.g. home" default="home"'
+run = "ansible-playbook -i inventory/{{usage.env}}.yml playbooks/configure.yml"
+
+[tasks.export]
+description = "Export a running instance's configuration to exports/<env>/"
+usage = 'arg "[env]" help="Environment, e.g. home" default="home"'
+run = "ansible-playbook -i inventory/{{usage.env}}.yml playbooks/export.yml"
+
+[tasks."lint:sops"]
+description = "Fail if any secrets.sops.yml is not SOPS-encrypted"
+run = '''
+status=0
+for f in $(find config -name 'secrets.sops.y*ml'); do
+  sops filestatus "$f" | grep -q '"encrypted":true' || { echo "not encrypted: $f"; status=1; }
+done
+exit $status
+'''

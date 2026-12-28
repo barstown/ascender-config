@@ -1,0 +1,8 @@
+---
+collections:
+  # Keep in step with the Ascender version the operator deploys.
+  - name: ctrliq.ascender
+    version: 25.7.3
+  # Decrypts config/<env>/secrets.sops.yml with the sops binary from mise.
+  - name: community.sops
+    version: 2.5.2

@@ -1,0 +1,7 @@
+---
+# https://github.com/ctrliq/ascender-collection/tree/25.7.3/roles/organizations
+# controller_organizations:
+#   - name: Home
+#     description: Home lab automation
+#     galaxy_credentials:
+#       - Ansible Galaxy

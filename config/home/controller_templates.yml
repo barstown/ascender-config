@@ -1,0 +1,11 @@
+---
+# Job templates. The variable is controller_templates.
+# https://github.com/ctrliq/ascender-collection/tree/25.7.3/roles/job_templates
+# controller_templates:
+#   - name: Patch lab hosts
+#     organization: Home
+#     project: Lab playbooks
+#     playbook: patching.yml
+#     inventory: Lab
+#     credentials:
+#       - Lab SSH

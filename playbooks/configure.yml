@@ -1,0 +1,45 @@
+---
+# Applies config/all, then config/<ascender_environment>, to Ascender through
+# ctrliq.ascender.dispatch. A variable defined in both replaces the one in all;
+# include_vars does not merge lists or dicts. Secrets come from the
+# environment's SOPS-encrypted secrets.sops.yml.
+- name: Configure Ascender
+  hosts: ascender
+  gather_facts: false
+  tasks:
+    - name: Load the configuration
+      ansible.builtin.include_vars:
+        dir: "{{ playbook_dir }}/../config/{{ configure_dir }}"
+        extensions: [yml]
+        ignore_unknown_extensions: true
+        ignore_files: [secrets.sops.yml]
+      loop:
+        - all
+        - "{{ ascender_environment }}"
+      loop_control:
+        loop_var: configure_dir
+      tags: always
+
+    - name: Load the secrets
+      community.sops.load_vars:
+        file: "{{ configure_secrets }}"
+      vars:
+        configure_secrets: "{{ playbook_dir }}/../config/{{ ascender_environment }}/secrets.sops.yml"
+      when: configure_secrets is file
+      tags: always
+
+    - name: Run with a token
+      tags: always
+      block:
+        - name: Set credentials
+          ansible.builtin.include_tasks: tasks/credentials.yml
+
+        - name: Get a token
+          ansible.builtin.include_tasks: tasks/token_create.yml
+
+        - name: Apply the configuration
+          ansible.builtin.include_role:
+            name: ctrliq.ascender.dispatch
+      always:
+        - name: Remove the token
+          ansible.builtin.include_tasks: tasks/token_delete.yml

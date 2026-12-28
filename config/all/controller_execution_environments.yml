@@ -1,0 +1,7 @@
+---
+# Execution environments available to every organization.
+# https://github.com/ctrliq/ascender-collection/tree/25.7.3/roles/execution_environments
+# controller_execution_environments:
+#   - name: Ascender EE
+#     image: ghcr.io/ctrliq/ascender-ee:25.7.3
+#     pull: missing

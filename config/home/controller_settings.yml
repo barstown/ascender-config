@@ -1,0 +1,14 @@
+---
+# Instance-wide settings: authentication (SAML, LDAP), job defaults, UI.
+# https://github.com/ctrliq/ascender-collection/tree/25.7.3/roles/settings
+#
+# Leave out every setting the Kubernetes deployment sets through
+# extra_settings (ASCENDER_URL_BASE, CSRF_TRUSTED_ORIGINS and the
+# LOG_AGGREGATOR_* logging settings). Those are read-only in the API.
+#
+# controller_settings:
+#   settings:
+#     SOCIAL_AUTH_SAML_SP_ENTITY_ID: https://ascender.example.com
+#     SOCIAL_AUTH_SAML_SP_PRIVATE_KEY: "{{ vault_saml_sp_private_key }}"
+#     SOCIAL_AUTH_SAML_ORGANIZATION_MAP: {}
+#     SOCIAL_AUTH_SAML_TEAM_MAP: {}
