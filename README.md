@@ -49,10 +49,23 @@ mise run configure work         # another environment: inventory/work.yml, confi
 mise run lint                   # ansible-lint, plus a check that every secrets.sops.yml is encrypted
 ```
 
-Each run logs in with `vault_controller_username` and `vault_controller_password`
-(or `CONTROLLER_USERNAME` and `CONTROLLER_PASSWORD`), creates a single-use
-write token, and deletes it at the end. Set `CONTROLLER_OAUTH_TOKEN` instead,
-for example in CI, to skip the login.
+### Logging in
+
+Each run logs in, creates a single-use write token, and deletes it at the
+end. The admin login belongs to the Kubernetes deployment, so it is not kept
+here: pass it in the environment instead.
+
+```bash
+export CONTROLLER_USERNAME=admin          # the default when unset
+export CONTROLLER_PASSWORD=...            # leave unset to be prompted
+mise run check
+```
+
+Without `CONTROLLER_PASSWORD`, `mise run check`, `configure` and `export` ask
+for the password. Set `CONTROLLER_OAUTH_TOKEN` instead, for example in CI, to
+skip the login. A `vault_controller_username` and `vault_controller_password`
+in `secrets.sops.yml` take precedence over the environment, for an account
+this repository owns.
 
 ## Bootstrapping from an existing instance
 

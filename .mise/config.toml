@@ -39,16 +39,19 @@ run = "zizmor --color=always --no-progress .github"
 [tasks.check]
 description = "Show what configure would change, without changing it"
 usage = 'arg "[env]" help="Environment, e.g. home" default="home"'
+raw = true  # passes the terminal through for the password prompt
 run = "ansible-playbook -i inventory/{{usage.env}}.yml playbooks/configure.yml --check --diff"
 
 [tasks.configure]
 description = "Apply config/all and config/<env> to Ascender"
 usage = 'arg "[env]" help="Environment, e.g. home" default="home"'
+raw = true  # passes the terminal through for the password prompt
 run = "ansible-playbook -i inventory/{{usage.env}}.yml playbooks/configure.yml"
 
 [tasks.export]
 description = "Export a running instance's configuration to exports/<env>/"
 usage = 'arg "[env]" help="Environment, e.g. home" default="home"'
+raw = true  # passes the terminal through for the password prompt
 run = "ansible-playbook -i inventory/{{usage.env}}.yml playbooks/export.yml"
 
 [tasks."lint:sops"]
